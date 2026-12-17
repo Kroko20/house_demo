@@ -1,0 +1,1409 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#F7F6F2">
+<meta name="description" content="СкандиДом — модульные и каркасные дома под ключ с эскроу. Семейная ипотека 6%, глэмпинг под аренду, онлайн-смета.">
+<title>СкандиДом — модульные и каркасные дома под ключ с эскроу</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F5F3EE;--card:#FFFFFF;--ink:#161817;--muted:#646965;--line:#E1DDD3;--pine:#1A3F31;--pine-dark:#122D23;--pine-soft:#EBF1EE;--wood:#9D754D;--wood-soft:#F2EAE0;
+  --shadow-sm:0 1px 3px rgba(22,24,23,.04);--shadow-md:0 12px 32px rgba(22,24,23,.08);
+  --radius:10px;--font:'Manrope',system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);font-size:15px;line-height:1.55;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+body.modal-open,body.drawer-open{overflow:hidden}
+img,svg{max-width:100%}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+a{color:inherit}
+h1,h2,h3,p{margin-top:0}
+::selection{background:rgba(157,117,77,.28)}
+:focus-visible{outline:2px solid var(--pine);outline-offset:2px}
+.container{width:100%;max-width:1200px;margin:0 auto;padding:0 24px}
+.ico{width:17px;height:17px;flex:0 0 auto;display:block}
+.eyebrow{display:block;font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+/* header */
+.site-header{position:sticky;top:0;z-index:60;background:rgba(245,243,238,.94);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.header-inner{max-width:1200px;margin:0 auto;padding:12px 24px;display:flex;align-items:center;gap:20px}
+.brand-badge{display:inline-flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);min-width:0}
+.brand-mark{width:34px;height:34px;border-radius:7px;background:var(--pine);color:#fff;display:grid;place-items:center;flex:0 0 auto}
+.brand-mark svg{width:19px;height:19px}
+.brand-name{font-size:17px;font-weight:800;letter-spacing:-.025em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:210px}
+.header-nav{display:flex;align-items:center;gap:22px;margin-left:18px;font-size:13px;font-weight:600;color:var(--muted)}
+.header-nav a{text-decoration:none;transition:color .16s}
+.header-nav a:hover{color:var(--ink)}
+.header-actions{display:flex;align-items:center;gap:14px;margin-left:auto}
+.header-phone{font-size:13.5px;font-weight:800;letter-spacing:-.01em;text-decoration:none;white-space:nowrap}
+.header-phone:hover{color:var(--pine)}
+.settings-btn{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:#fff;border-radius:7px;padding:7px 11px;font-size:12px;font-weight:700;color:var(--muted);transition:border-color .16s,color .16s}
+.settings-btn:hover{border-color:var(--ink);color:var(--ink)}
+.settings-btn .ico{width:15px;height:15px}
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:8px;border:1px solid transparent;padding:13px 20px;font-size:14px;font-weight:700;letter-spacing:-.01em;cursor:pointer;text-decoration:none;transition:background .16s,border-color .16s,color .16s,transform .16s;text-align:center}
+.btn-primary{background:var(--pine);color:#fff}
+.btn-primary:hover{background:var(--pine-dark);transform:translateY(-1px)}
+.btn-outline{background:#fff;border-color:var(--line);color:var(--ink)}
+.btn-outline:hover{border-color:var(--ink)}
+.btn-ghost{background:transparent;color:var(--muted)}
+.btn-ghost:hover{background:#EAE6DC;color:var(--ink)}
+.btn-small{font-size:12.5px;padding:10px 15px;border-radius:7px}
+.btn-wide{width:100%}
+/* hero */
+.hero{padding:38px 0 0}
+.hero-grid{display:grid;grid-template-columns:1fr 1.06fr;gap:40px;align-items:center}
+.hero .eyebrow{margin-bottom:14px;color:var(--pine)}
+.hero h1{font-size:clamp(30px,4.2vw,52px);line-height:1.08;letter-spacing:-.035em;margin:0 0 18px;font-weight:800}
+.hero-lead{font-size:16px;line-height:1.6;color:var(--muted);max-width:520px;margin-bottom:22px}
+.mode-switch{display:inline-flex;align-items:center;gap:4px;background:#EAE6DC;border:1px solid var(--line);padding:4px;border-radius:9px;margin-bottom:22px;max-width:100%}
+.mode-btn{border:0;background:transparent;padding:8px 14px;border-radius:6px;color:var(--muted);transition:background .16s,color .16s;text-align:left}
+.mode-btn strong{display:block;font-size:12.5px;line-height:1.25;font-weight:700;color:inherit}
+.mode-btn small{display:block;font-size:10.5px;line-height:1.25;color:var(--muted);font-weight:500}
+.mode-btn:hover{color:var(--ink)}
+.mode-btn.is-active{background:#fff;color:var(--ink);box-shadow:var(--shadow-sm)}
+.mode-btn.is-active small{color:var(--pine);font-weight:600}
+.hero-cta{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:20px}
+.hero-perks{display:flex;flex-wrap:wrap;gap:8px 18px;color:var(--muted);font-size:12.5px;font-weight:600}
+.hero-perks span{display:inline-flex;align-items:center;gap:6px}
+.hero-perks .ico{width:14px;height:14px;color:var(--pine)}
+.hero-visual{position:relative;min-width:0}
+.hero-art{position:relative;aspect-ratio:16/10;border-radius:10px;overflow:hidden;background:#DCD7CC;border:1px solid var(--line)}
+.hero-art img{width:100%;height:100%;object-fit:cover;display:block}
+.hero-caption{position:absolute;left:0;right:0;bottom:0;padding:28px 18px 14px;background:linear-gradient(180deg,transparent 0%,rgba(16,19,18,.78) 100%);color:#fff;display:flex;align-items:flex-end;justify-content:space-between;gap:12px}
+.hero-caption strong{display:block;font-size:13.5px;font-weight:700;letter-spacing:-.01em}
+.hero-caption span{display:block;font-size:11.5px;color:rgba(255,255,255,.78);margin-top:2px}
+.hero-footer{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px 20px;margin-top:28px;padding:14px 0;border-top:1px solid var(--line);font-size:12.5px;color:var(--muted)}
+.hero-footer strong{color:var(--ink);font-weight:700}
+.hero-footer-right{display:flex;gap:18px;flex-wrap:wrap}
+.hero-footer a{color:var(--ink);font-weight:700;text-decoration:none}
+.hero-footer a:hover{color:var(--pine)}
+/* architectural spec strip (replaces AI benefit icon-boxes) */
+.benefits{display:grid;grid-template-columns:repeat(4,1fr);background:#fff;border:1px solid var(--line);border-radius:10px;margin-top:16px;overflow:hidden}
+.benefit-card{padding:18px 20px;border-right:1px solid var(--line)}
+.benefit-card:last-child{border-right:0}
+.benefit-num{display:block;font-size:21px;font-weight:800;letter-spacing:-.03em;color:var(--pine);line-height:1.15;margin-bottom:5px}
+.benefit-card strong{display:block;font-size:13px;font-weight:700;color:var(--ink)}
+.benefit-card p{margin:4px 0 0;font-size:12px;line-height:1.45;color:var(--muted)}
+/* sections */
+.section{padding:64px 0}
+.section-head{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;margin-bottom:24px}
+.section-head h2{font-size:clamp(27px,3.4vw,40px);line-height:1.1;letter-spacing:-.035em;margin:10px 0 0;font-weight:800}
+.section-head>p{max-width:420px;margin:0;color:var(--muted);font-size:14px;line-height:1.55}
+/* projects */
+.filters{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:20px}
+.filter-pill{border:1px solid var(--line);background:#fff;border-radius:6px;padding:8px 14px;font-size:12.5px;font-weight:700;color:var(--muted);transition:all .16s}
+.filter-pill:hover{border-color:var(--ink);color:var(--ink)}
+.filter-pill.is-active{background:var(--ink);border-color:var(--ink);color:#fff}
+.projects-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.project-card{background:#fff;border:1px solid var(--line);border-radius:10px;overflow:hidden;box-shadow:var(--shadow-sm);display:flex;flex-direction:column;transition:border-color .18s ease,box-shadow .18s ease;min-width:0}
+.project-card:hover{border-color:#BFB9AD;box-shadow:var(--shadow-md)}
+.house-art{position:relative;aspect-ratio:16/10;overflow:hidden;background:#DCD7CC}
+.house-art img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .35s ease}
+.project-card:hover .house-art img{transform:scale(1.02)}
+.art-badge{position:absolute;top:12px;left:12px;z-index:2;border-radius:5px;padding:5px 9px;font-size:11px;font-weight:700;background:rgba(22,24,23,.84);color:#fff;letter-spacing:.01em}
+.art-tag{position:absolute;bottom:12px;left:12px;z-index:2;border-radius:5px;padding:4px 8px;font-size:10.5px;font-weight:700;background:rgba(255,255,255,.94);color:var(--ink)}
+.project-body{padding:18px 20px 20px;display:flex;flex-direction:column;flex:1}
+.project-body h3{font-size:20px;letter-spacing:-.025em;margin:0 0 6px;font-weight:800}
+.project-desc{margin:0 0 12px;font-size:13px;line-height:1.5;color:var(--muted)}
+.project-chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:16px}
+.project-chips span{background:#F5F3EE;border:1px solid #EAE6DC;color:#424743;border-radius:5px;padding:4px 8px;font-size:11px;font-weight:600}
+.project-foot{margin-top:auto;padding-top:14px;border-top:1px solid #EEEAE0;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.price-block{display:flex;align-items:baseline;gap:6px;flex-wrap:wrap}
+.price-from{font-size:11.5px;color:var(--muted);font-weight:600}
+.price-block strong{font-size:19px;letter-spacing:-.025em;font-weight:800}
+.price-block small{flex-basis:100%;font-size:11px;color:var(--muted);margin-top:-2px}
+.project-card.wide{grid-column:1/-1;display:grid;grid-template-columns:1.08fr .92fr}
+.project-card.wide .house-art{aspect-ratio:auto;height:100%;min-height:300px}
+.project-card.wide .project-body{padding:22px 24px}
+.project-card.wide h3{font-size:23px}
+/* configurator */
+#configurator{scroll-margin-top:78px}
+.config-grid{display:grid;grid-template-columns:minmax(0,1.32fr) minmax(330px,.82fr);gap:18px;align-items:start}
+.steps{display:flex;flex-direction:column;gap:14px;min-width:0}
+.config-card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:22px;box-shadow:var(--shadow-sm);min-width:0}
+.step-head{display:flex;align-items:baseline;gap:10px;margin-bottom:16px;padding-bottom:12px;border-bottom:1px solid #EFECE4}
+.step-num{font-size:12px;font-weight:800;letter-spacing:.06em;color:var(--pine);flex:0 0 auto;font-variant-numeric:tabular-nums}
+.step-title h3{margin:0;font-size:17px;letter-spacing:-.02em;font-weight:800}
+.step-title p{margin:3px 0 0;font-size:12.3px;color:var(--muted);line-height:1.45}
+.model-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
+.model-chip{text-align:left;background:#FAF9F5;border:1px solid var(--line);border-radius:8px;padding:11px 12px;display:flex;flex-direction:column;gap:2px;transition:border-color .16s,background .16s;min-width:0}
+.model-chip:hover{border-color:#9DA39E}
+.model-chip.is-active{border-color:var(--pine);background:var(--pine-soft);box-shadow:inset 0 0 0 1px var(--pine)}
+.chip-name{font-size:13.5px;font-weight:800;letter-spacing:-.01em;line-height:1.3}
+.chip-meta{font-size:11.2px;color:var(--muted);line-height:1.35}
+.chip-price{font-size:13px;font-weight:800;color:var(--pine);margin-top:6px}
+.qty-block{margin-top:16px;padding-top:16px;border-top:1px dashed var(--line)}
+.qty-head{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;margin-bottom:10px}
+.qty-label{display:block;font-size:13px;font-weight:800}
+.qty-note{display:block;font-size:11.2px;color:var(--muted);line-height:1.45;margin-top:2px}
+.qty-value{font-size:19px;font-weight:800;color:var(--pine);letter-spacing:-.02em;white-space:nowrap}
+.qty-controls{display:flex;align-items:center;gap:12px}
+.qty-btn{width:38px;height:38px;flex:0 0 auto;border-radius:12px;border:1.5px solid var(--line);background:#fff;font-size:19px;font-weight:700;line-height:1;color:var(--ink);transition:all .18s;display:grid;place-items:center}
+.qty-btn:hover:not(:disabled){border-color:var(--pine);color:var(--pine)}
+.qty-btn:disabled{opacity:.35;cursor:not-allowed}
+.qty-controls input[type="range"]{flex:1;min-width:0}
+.qty-footer{margin-top:10px}
+.discount-badge{display:inline-flex;align-items:center;gap:6px;font-size:11.2px;font-weight:800;color:#7A5227;background:var(--wood-soft);border-radius:999px;padding:5px 10px}
+.discount-badge.is-on{background:var(--pine);color:#fff}
+.tier-list{display:grid;gap:10px}
+.tier-card{position:relative;display:block}
+.tier-card input{position:absolute;opacity:0;width:1px;height:1px;pointer-events:none}
+.tier-body{display:block;border:1.5px solid var(--line);border-radius:14px;padding:13px 14px;background:#FBFAF7;cursor:pointer;transition:border-color .18s,background .18s,box-shadow .18s}
+.tier-card:hover .tier-body{border-color:#BFC9C3}
+.tier-card input:checked+.tier-body{border-color:var(--pine);background:#F0F6F2;box-shadow:0 0 0 3px rgba(30,77,59,.07)}
+.tier-card input:focus-visible+.tier-body{outline:3px solid rgba(200,155,110,.65);outline-offset:2px}
+.tier-top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.tier-top strong{font-size:14px;font-weight:800;letter-spacing:-.01em}
+.tier-mark{font-style:normal;font-size:11.8px;font-weight:800;color:var(--pine);background:#fff;border:1px solid var(--line);border-radius:999px;padding:3px 9px;white-space:nowrap}
+.tier-desc{display:block;font-size:12.3px;color:var(--muted);line-height:1.5;margin-top:4px}
+.subhead{margin:16px 0 9px;font-size:12.8px;font-weight:800;letter-spacing:-.01em}
+.step-3 .step-head+.subhead{margin-top:0}
+.choice-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px}
+.choice-card{position:relative;display:block}
+.choice-card input{position:absolute;opacity:0;width:1px;height:1px;pointer-events:none}
+.choice-body{display:flex;align-items:center;justify-content:space-between;gap:10px;border:1.5px solid var(--line);border-radius:14px;padding:12px 13px;background:#FBFAF7;cursor:pointer;transition:all .18s;min-height:62px}
+.choice-card:hover .choice-body{border-color:#BFC9C3}
+.choice-card input:checked+.choice-body{border-color:var(--pine);background:#F0F6F2;box-shadow:0 0 0 3px rgba(30,77,59,.07)}
+.choice-card input:focus-visible+.choice-body{outline:3px solid rgba(200,155,110,.65);outline-offset:2px}
+.choice-text strong{display:block;font-size:13.2px;font-weight:800}
+.choice-text small{display:block;font-size:11.2px;color:var(--muted);line-height:1.4;margin-top:2px}
+.choice-body em{font-style:normal;font-size:12.3px;font-weight:800;color:var(--pine);white-space:nowrap}
+.range-block{margin-top:16px}
+.range-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:8px;font-size:12.5px}
+.range-head label{font-weight:700;color:var(--ink)}
+.range-head output{font-size:12.3px;font-weight:800;color:var(--pine);text-align:right}
+.hint{margin:8px 0 0;font-size:11.3px;color:var(--muted);line-height:1.5}
+.option-list{display:grid;gap:8px}
+.option-card{position:relative;display:flex;align-items:center;gap:10px;border:1.5px solid var(--line);border-radius:14px;padding:11px 12px;background:#FBFAF7;cursor:pointer;transition:border-color .18s,background .18s}
+.option-card:hover{border-color:#BFC9C3}
+.option-card input{position:absolute;opacity:0;width:1px;height:1px;pointer-events:none}
+.option-check{width:22px;height:22px;border-radius:7px;border:1.5px solid #C7C2B8;background:#fff;flex:0 0 auto;position:relative;transition:all .18s}
+.option-card input:checked+.option-check{background:var(--pine);border-color:var(--pine)}
+.option-card input:checked+.option-check::after{content:'';position:absolute;left:7px;top:3px;width:5px;height:9px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg)}
+.option-card input:focus-visible+.option-check{outline:3px solid rgba(200,155,110,.65);outline-offset:2px}
+.option-text{flex:1;min-width:0}
+.option-text strong{display:block;font-size:13px;font-weight:800}
+.option-text small{display:block;font-size:11.2px;color:var(--muted);line-height:1.4;margin-top:1px}
+.option-price{font-size:12.5px;font-weight:800;white-space:nowrap;color:var(--ink)}
+.option-card:has(input:checked){border-color:rgba(30,77,59,.45);background:#F4F9F6}
+/* sliders */
+input[type="range"]{-webkit-appearance:none;appearance:none;width:100%;height:6px;border-radius:999px;background:linear-gradient(90deg,var(--pine) 0%,var(--pine) var(--fill,50%),#E6E2D9 var(--fill,50%),#E6E2D9 100%);outline:none;cursor:pointer}
+input[type="range"]::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:22px;height:22px;border-radius:50%;background:#fff;border:3px solid var(--pine);box-shadow:0 2px 6px rgba(24,27,26,.18);cursor:pointer;transition:transform .15s ease}
+input[type="range"]::-webkit-slider-thumb:hover{transform:scale(1.06)}
+input[type="range"]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;background:#fff;border:3px solid var(--pine);box-shadow:0 2px 6px rgba(24,27,26,.18);cursor:pointer}
+input[type="range"]:focus-visible{outline:3px solid rgba(200,155,110,.5);outline-offset:4px}
+/* lead form */
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.field label{display:block;font-size:12.3px;font-weight:800;margin-bottom:6px}
+.field input{width:100%;border:1.5px solid var(--line);background:#FBFAF7;border-radius:12px;padding:12px 13px;font-size:14px;transition:border-color .18s,box-shadow .18s,background .18s}
+.field input::placeholder{color:#9A9E99}
+.field input:focus{outline:none;border-color:var(--pine);background:#fff;box-shadow:0 0 0 3px rgba(30,77,59,.1)}
+.field input.is-invalid{border-color:#B5472F;background:#FFF8F6;box-shadow:0 0 0 3px rgba(181,71,47,.08)}
+.site-choice{border:0;padding:0;margin:14px 0 0}
+.site-choice legend{padding:0;font-size:12.3px;font-weight:800;margin-bottom:6px}
+.site-pills{display:flex;flex-wrap:wrap;gap:8px}
+.site-pill{position:relative;display:inline-flex}
+.site-pill input{position:absolute;opacity:0;width:1px;height:1px;pointer-events:none}
+.site-pill span{display:inline-flex;border:1.5px solid var(--line);background:#FBFAF7;border-radius:12px;padding:10px 14px;font-size:12.5px;font-weight:700;cursor:pointer;transition:all .18s}
+.site-pill:hover span{border-color:#BFC9C3}
+.site-pill input:checked+span{background:var(--pine);border-color:var(--pine);color:#fff}
+.site-pill input:focus-visible+span{outline:3px solid rgba(200,155,110,.65);outline-offset:2px}
+.form-error{margin:12px 0 0;background:#FFF4F0;border:1px solid rgba(181,71,47,.22);color:#9E3D28;font-size:12.3px;font-weight:700;border-radius:10px;padding:9px 12px}
+.consent-row{display:flex;align-items:flex-start;gap:10px;margin-top:14px;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:#FAF9F5;cursor:pointer;transition:border-color .16s,background .16s}
+.consent-row:hover{border-color:#BFB9AD}
+.consent-row.is-invalid{border-color:#B5472F;background:#FFF8F6}
+.consent-row input{position:absolute;opacity:0;width:1px;height:1px;pointer-events:none}
+.consent-box{width:18px;height:18px;border-radius:5px;border:1.5px solid #B5B0A5;background:#fff;flex:0 0 auto;margin-top:1px;position:relative;transition:all .16s}
+.consent-row input:checked+.consent-box{background:var(--pine);border-color:var(--pine)}
+.consent-row input:checked+.consent-box::after{content:'';position:absolute;left:5px;top:2px;width:4px;height:8px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg)}
+.consent-row input:focus-visible+.consent-box{outline:2px solid var(--pine);outline-offset:2px}
+.consent-text{font-size:11.8px;line-height:1.45;color:var(--muted)}
+.legal-link{background:none;border:0;padding:0;font:inherit;color:var(--ink);font-weight:700;text-decoration:underline;text-underline-offset:2px;cursor:pointer}
+.legal-link:hover{color:var(--pine)}
+.footer-legal{display:flex;flex-wrap:wrap;gap:8px 16px;margin-top:10px}
+.footer-legal button{background:none;border:0;padding:0;font:inherit;font-size:11.5px;color:#A7ACA7;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.footer-legal button:hover{color:#fff}
+.legal-tabs{display:flex;gap:6px;margin:12px 0 14px;flex-wrap:wrap}
+.legal-tab{border:1px solid var(--line);background:#FAF9F5;border-radius:7px;padding:7px 12px;font-size:12px;font-weight:700;color:var(--muted)}
+.legal-tab.is-active{background:var(--pine);border-color:var(--pine);color:#fff}
+.legal-body{background:#FAF9F5;border:1px solid var(--line);border-radius:10px;padding:16px;max-height:54vh;overflow-y:auto;font-size:12.6px;line-height:1.62;color:#2E3330}
+.legal-body h4{margin:14px 0 6px;font-size:13.5px;font-weight:800;color:var(--ink)}
+.legal-body h4:first-child{margin-top:0}
+.legal-body p{margin:0 0 8px}
+.step-lead .btn-wide{margin-top:16px}
+.form-note{margin:10px 0 0;font-size:11.3px;color:var(--muted);line-height:1.5}
+/* summary */
+.summary-aside{position:sticky;top:76px;min-width:0}
+.summary-card{background:#fff;border:1px solid var(--line);border-top:3px solid var(--pine);border-radius:10px;padding:18px 18px 16px;box-shadow:var(--shadow-md)}
+.summary-head{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.summary-head h3{margin:3px 0 0;font-size:20px;letter-spacing:-.025em;font-weight:800}
+.live-tag{font-size:11px;font-weight:700;color:var(--muted);white-space:nowrap}
+.summary-model{background:#F5F3EE;border:1px solid #EAE6DC;border-radius:8px;padding:11px 12px;margin:13px 0 12px}
+.summary-model strong{display:block;font-size:13.5px;font-weight:800;letter-spacing:-.01em}
+.summary-model>span{display:block;font-size:11.5px;color:var(--muted);margin-top:2px}
+.sum-tags{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}
+.sum-tags span{display:inline-flex;font-size:10.5px;font-weight:700;color:var(--pine);background:#fff;border:1px solid var(--line);border-radius:5px;padding:3px 7px}
+.sum-total span{display:block;font-size:11.5px;color:var(--muted);font-weight:700}
+.sum-total strong{display:block;font-size:clamp(27px,2.8vw,33px);letter-spacing:-.045em;line-height:1.15;font-weight:800;margin:2px 0 3px}
+.sum-total small{display:block;font-size:11.2px;color:var(--muted)}
+.break-toggle{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;background:#FBFAF7;border:1px solid var(--line);border-radius:11px;padding:10px 12px;font-size:12.2px;font-weight:700;color:var(--ink);margin-top:12px;transition:border-color .18s,background .18s}
+.break-toggle:hover{border-color:rgba(30,77,59,.35);background:#fff}
+.break-toggle .chev{width:16px;height:16px;transition:transform .2s ease;flex:0 0 auto;color:var(--muted)}
+.break-toggle[aria-expanded="true"] .chev{transform:rotate(180deg)}
+.breakdown{margin-top:9px;display:grid;gap:7px;padding:11px 12px;background:#FCFBF8;border:1px solid rgba(24,27,26,.05);border-radius:12px}
+.break-row{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-size:11.6px;line-height:1.4;color:var(--muted)}
+.break-row span{min-width:0}
+.break-row strong{font-weight:700;color:var(--ink);white-space:nowrap;font-size:11.8px}
+.break-row.is-negative strong{color:#9A6A3A}
+.calc-panel{margin-top:13px;background:#F6F8F5;border:1px solid rgba(30,77,59,.08);border-radius:14px;padding:13px 13px 12px}
+.panel-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px;flex-wrap:wrap}
+.pill{display:inline-flex;background:var(--pine);color:#fff;border-radius:999px;padding:5px 9px;font-size:10.8px;font-weight:800;letter-spacing:.01em}
+.panel-tag{display:inline-flex;background:#fff;border:1px solid var(--line);color:#46514B;border-radius:999px;padding:5px 9px;font-size:10.5px;font-weight:700}
+.calc-panel .range-head{margin-bottom:4px;font-size:11.8px}
+.calc-panel .range-head+input[type="range"]{margin-bottom:10px}
+.payment-box{background:#fff;border:1px solid rgba(24,27,26,.05);border-radius:12px;padding:11px 12px;margin-top:4px}
+.payment-box span{display:block;font-size:11px;color:var(--muted);font-weight:700}
+.payment-box strong{display:block;font-size:23px;line-height:1.2;letter-spacing:-.035em;color:var(--pine);font-weight:800;margin:2px 0}
+.payment-box small{display:block;font-size:10.8px;color:var(--muted);line-height:1.4}
+.roi-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.roi-box{background:#fff;border:1px solid rgba(24,27,26,.05);border-radius:12px;padding:10px 11px}
+.roi-box span{display:block;font-size:10.6px;color:var(--muted);line-height:1.3;font-weight:700}
+.roi-box strong{display:block;font-size:15px;font-weight:800;color:var(--pine);letter-spacing:-.025em;margin-top:3px}
+.biz-revenue{margin:9px 0 0;font-size:10.9px;color:#5C655F;line-height:1.45}
+.summary-foot{margin-top:13px;padding-top:12px;border-top:1px dashed var(--line);font-size:10.9px;color:var(--muted);line-height:1.5}
+/* footer */
+.site-footer{background:#181B1A;color:#DADBD5;padding:34px 0;margin-top:10px}
+.footer-inner{display:flex;align-items:flex-start;justify-content:space-between;gap:24px;flex-wrap:wrap}
+.footer-brand-col{max-width:520px}
+.footer-badge .brand-name{color:#fff;font-size:16px}
+.footer-badge .brand-mark{background:linear-gradient(145deg,#C89B6E,#A97D50);box-shadow:none}
+.footer-brand-col p{margin:11px 0 0;font-size:11.8px;line-height:1.55;color:#929791}
+.footer-contacts{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center}
+.footer-contacts a{color:#F0EFEB;text-decoration:none;font-weight:700;font-size:13px}
+.footer-contacts a:hover{color:var(--wood)}
+.footer-settings{display:inline-flex;align-items:center;gap:7px;background:transparent;border:1px solid rgba(255,255,255,.18);border-radius:10px;color:#F0EFEB;font-size:12px;font-weight:700;padding:8px 11px;transition:border-color .18s,color .18s}
+.footer-settings:hover{border-color:var(--wood);color:var(--wood)}
+.footer-settings .ico{width:15px;height:15px}
+/* modal */
+.modal-overlay{position:fixed;inset:0;z-index:100;background:rgba(14,20,17,.58);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center;padding:20px;overflow-y:auto}
+.modal{position:relative;width:100%;max-width:700px;max-height:90vh;overflow-y:auto;background:#fff;border-radius:22px;box-shadow:0 30px 80px rgba(0,0,0,.3);padding:26px}
+.modal-close{position:absolute;top:14px;right:14px;width:36px;height:36px;border-radius:50%;border:0;background:#F4F1EA;color:#505852;font-size:24px;line-height:1;display:grid;place-items:center;transition:background .18s}
+.modal-close:hover{background:#E9E4DA}
+.modal-head{padding-right:28px}
+.modal-head h3{font-size:clamp(20px,2.5vw,24px);letter-spacing:-.03em;line-height:1.2;margin:8px 0;font-weight:800}
+.modal-head p{margin:0;font-size:12.8px;line-height:1.55;color:var(--muted)}
+.modal-meta{display:flex;flex-wrap:wrap;gap:7px;margin:14px 0}
+.meta-chip{display:inline-flex;align-items:center;background:#F4F1EA;color:#48504B;border-radius:999px;padding:6px 10px;font-size:10.8px;font-weight:700}
+.meta-chip.good{background:var(--pine-soft);color:var(--pine)}
+.modal-preview{background:#F8F6F1;border:1px solid var(--line);border-radius:14px;padding:14px;max-height:280px;overflow:auto;-webkit-overflow-scrolling:touch}
+.modal-preview pre{margin:0;white-space:pre-wrap;word-break:break-word;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:11.2px;line-height:1.65;color:#2A302D}
+.modal-actions{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap}
+.modal-actions .btn{flex:1 1 240px}
+.modal-manager{margin:12px 0 0;font-size:11.5px;font-weight:700;color:var(--muted)}
+.modal-note{margin:7px 0 0;font-size:11.2px;color:var(--muted);line-height:1.5}
+/* drawer */
+.drawer-overlay{position:fixed;inset:0;z-index:110;background:rgba(14,20,17,.42);backdrop-filter:blur(2px)}
+.drawer{position:fixed;top:0;right:0;z-index:120;height:100%;width:min(430px,92vw);background:#fff;box-shadow:-24px 0 70px rgba(0,0,0,.2);padding:22px 20px 26px;overflow-y:auto;transform:translateX(105%);visibility:hidden;transition:transform .32s cubic-bezier(.22,.8,.28,1),visibility .32s}
+.drawer.open{transform:translateX(0);visibility:visible}
+.drawer-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.drawer-head h3{margin:4px 0 0;font-size:22px;letter-spacing:-.03em;font-weight:800}
+.icon-close{width:36px;height:36px;border-radius:50%;border:0;background:#F4F1EA;font-size:23px;line-height:1;display:grid;place-items:center;color:#505852;flex:0 0 auto}
+.icon-close:hover{background:#E9E4DA}
+.drawer-lead{margin:10px 0 0;font-size:12.5px;color:var(--muted);line-height:1.55}
+.drawer-fields{display:grid;gap:14px;margin:18px 0}
+.drawer-field{display:block}
+.drawer-label{display:block;font-size:12.4px;font-weight:800;margin-bottom:6px}
+.input-affix{display:flex;align-items:center;gap:8px}
+.input-affix input{width:100%;border:1.5px solid var(--line);background:#FBFAF7;border-radius:11px;padding:10px 12px;font-size:14px;font-weight:700;transition:border-color .18s,box-shadow .18s}
+.input-affix input:focus{outline:none;border-color:var(--pine);background:#fff;box-shadow:0 0 0 3px rgba(30,77,59,.1)}
+.input-affix b{font-size:13px;color:var(--muted);flex:0 0 auto;min-width:20px;text-align:left}
+.drawer-field small{display:block;font-size:11px;color:var(--muted);line-height:1.45;margin-top:5px}
+.drawer-actions{display:grid;gap:8px}
+.drawer-note{margin:14px 0 0;font-size:11px;color:var(--muted);line-height:1.5}
+/* toast + animations */
+.toast{position:fixed;left:50%;bottom:24px;z-index:200;transform:translate(-50%,20px);opacity:0;pointer-events:none;background:var(--ink);color:#fff;border-radius:12px;padding:11px 16px;font-size:13px;font-weight:600;box-shadow:0 14px 34px rgba(0,0,0,.22);transition:opacity .22s ease,transform .22s ease;max-width:calc(100% - 32px);text-align:center}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 3px rgba(76,154,114,.16)}50%{box-shadow:0 0 0 6px rgba(76,154,114,.04)}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes modalIn{from{opacity:0;transform:translateY(12px) scale(.98)}to{opacity:1;transform:none}}
+@keyframes flashPulse{0%{box-shadow:0 0 0 0 rgba(30,77,59,.24)}100%{box-shadow:0 0 0 14px rgba(30,77,59,0)}}
+.config-card.flash{animation:flashPulse .8s ease-out}
+@media (prefers-reduced-motion:no-preference){
+  .hero-copy{animation:fadeUp .55s ease both}
+  .hero-visual{animation:fadeUp .55s .08s ease both}
+  .modal{animation:modalIn .25s ease both}
+}
+/* responsive */
+@media (max-width:960px){
+  .hero{padding-top:24px}
+  .hero-grid{grid-template-columns:1fr;gap:24px}
+  .hero-visual{max-width:680px;margin:0 auto;width:100%}
+  .benefits{grid-template-columns:repeat(2,1fr)}
+  .benefit-card{border-bottom:1px solid var(--line)}
+  .benefit-card:nth-child(2n){border-right:0}
+  .benefit-card:nth-last-child(-n+2){border-bottom:0}
+  .config-grid{grid-template-columns:1fr;gap:16px}
+  .steps{display:contents}
+  .step-1{order:1}.step-2{order:2}.step-3{order:3}
+  .summary-aside{order:4;position:static}
+  .step-lead{order:5}
+  #configurator{scroll-margin-top:86px}
+}
+@media (max-width:860px){
+  .header-inner{padding:10px 16px;gap:10px}
+  .header-nav{display:none}
+  .settings-btn{padding:8px 10px}
+  .settings-btn span{display:none}
+  .brand-name{max-width:170px;font-size:16px}
+  .container{padding:0 16px}
+  .section{padding:44px 0}
+  .section-head{flex-direction:column;align-items:flex-start;gap:10px;margin-bottom:18px}
+  .section-head>p{max-width:560px}
+}
+@media (max-width:768px){
+  .projects-grid{grid-template-columns:1fr;gap:16px}
+  .project-card.wide{display:flex;grid-column:auto}
+  .project-card.wide .house-art{aspect-ratio:16/10;height:auto;min-height:0}
+  .project-card.wide .project-body{padding:16px 16px 18px}
+  .project-card.wide h3{font-size:20px}
+  .project-body{padding:16px 16px 18px}
+  .config-card{padding:16px}
+  .summary-card{padding:16px 14px 14px}
+  .form-row{grid-template-columns:1fr}
+  .modal{padding:20px 16px;border-radius:12px}
+}
+@media (max-width:520px){
+  .benefits{grid-template-columns:1fr}
+  .benefit-card{border-right:0!important;border-bottom:1px solid var(--line)}
+  .benefit-card:last-child{border-bottom:0}
+  .mode-switch{display:flex;width:100%}
+  .mode-btn{flex:1;padding:8px 10px}
+  .hero-cta{flex-direction:column}
+  .hero-cta .btn{width:100%}
+  .hero-caption{padding:20px 14px 12px}
+  .header-phone{font-size:12.5px}
+  .project-foot{align-items:flex-start}
+  .project-foot .btn{width:100%}
+  .modal-overlay{align-items:flex-end;padding:10px}
+  .modal{max-height:92vh;border-radius:14px}
+  .hero h1{letter-spacing:-.03em}
+  .summary-model{margin:11px 0 10px}
+  .calc-panel{padding:12px 11px}
+  .roi-grid{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand-badge" href="#top" aria-label="На главную">
+      <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"><path d="M3 12L12 4l9 8"/><path d="M6 10v10h12V10"/></svg></span>
+      <span class="brand-name" id="brandLogo">СкандиДом</span>
+    </a>
+    <nav class="header-nav" aria-label="Разделы сайта">
+      <a href="#projects">Проекты и цены</a>
+      <a href="#configurator">Калькулятор сметы</a>
+      <a href="#step4">Фиксация стоимости</a>
+    </nav>
+    <div class="header-actions">
+      <a class="header-phone" id="headerPhone" href="tel:+79990000000">+7 (999) 000-00-00</a>
+      <button type="button" class="settings-btn" id="openSettings" aria-label="Настройки тарифов" title="Настроить прайс и ставки">
+        <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 0 1 0 4h-.09c-.66 0-1.25.4-1.51 1z"/></svg>
+        <span>Тарифы</span>
+      </button>
+    </div>
+  </div>
+</header>
+<main id="top">
+  <section class="hero">
+    <div class="container hero-grid">
+      <div class="hero-copy">
+        <span class="eyebrow" id="heroEyebrow">Собственное производство · Сборка на участке 2–3 дня</span>
+        <h1>Модульные и каркасные дома под ключ с эскроу</h1>
+        <p class="hero-lead">Заводское производство тёплого контура, чистовая отделка и инженерия под ключ. Работаем по договору подряда через эскроу-счета Сбербанка и Дом.РФ.</p>
+        <div class="mode-switch" role="tablist" aria-label="Назначение строительства">
+          <button type="button" class="mode-btn is-active" data-mode="life" role="tab" aria-selected="true">
+            <strong>Для жизни (ИЖС)</strong><small>Семейная ипотека 6% · эскроу</small>
+          </button>
+          <button type="button" class="mode-btn" data-mode="business" role="tab" aria-selected="false">
+            <strong>Для бизнеса (Глэмпинг)</strong><small>Опт от 3 модулей · скидка до 12%</small>
+          </button>
+        </div>
+        <div class="hero-cta">
+          <a class="btn btn-primary" href="#configurator">Рассчитать смету онлайн</a>
+          <a class="btn btn-outline" href="#projects">Типовые проекты</a>
+        </div>
+        <div class="hero-perks">
+          <span><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12.5l4 4L19 7"/></svg>Цена фиксируется на этапе договора</span>
+          <span><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12.5l4 4L19 7"/></svg>Сдача в тёплом контуре или под ключ</span>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="hero-art" id="heroArt">
+          <img src="img/skandi70.jpg" alt="Модульный дом Сканди-70 на лесном участке" loading="eager">
+          <div class="hero-caption">
+            <div><strong id="heroCaptionTitle">Серия «Сканди-70» · 70 м²</strong><span id="heroCaptionSub">Утепление 200 мм · панорамное остекление · терраса лиственница</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="container hero-footer" id="heroFooter">
+      <div class="hero-footer-left"><span><strong id="brandHero">СкандиДом</strong> · заводское домостроение полного цикла</span></div>
+      <div class="hero-footer-right"><a id="heroPhone" href="tel:+79990000000">+7 (999) 000-00-00</a><a id="heroTg" href="https://t.me/mikoil" target="_blank" rel="noopener">Telegram @mikoil</a></div>
+    </div>
+  </section>
+
+  <section class="benefits container" id="benefits" aria-label="Стандарты строительства"></section>
+
+  <section class="section" id="projects">
+    <div class="container">
+      <div class="section-head">
+        <div><span class="eyebrow">Проекты</span><h2>Пять форматов — от студии до дома с террасой</h2></div>
+        <p>Каждый проект собирается в трёх комплектациях и адаптируется под участок. Нажмите «Настроить комплектацию», чтобы сразу перейти к расчёту.</p>
+      </div>
+      <div class="filters" role="group" aria-label="Фильтр проектов">
+        <button type="button" class="filter-pill is-active" data-filter="all" aria-pressed="true">Все</button>
+        <button type="button" class="filter-pill" data-filter="small" aria-pressed="false">До 50 м²</button>
+        <button type="button" class="filter-pill" data-filter="family" aria-pressed="false">Для семьи 50–90 м²</button>
+        <button type="button" class="filter-pill" data-filter="glamping" aria-pressed="false">Для глэмпинга</button>
+      </div>
+      <div class="projects-grid" id="projectsGrid"></div>
+    </div>
+  </section>
+
+  <section class="section" id="configurator" style="padding-top:8px">
+    <div class="container">
+      <div class="section-head">
+        <div><span class="eyebrow">Онлайн-конфигуратор</span><h2>Честная смета за 4 шага</h2></div>
+        <p>Меняйте комплектацию, фундамент и инженерию — цена и платёж пересчитываются мгновенно. Без звонков и скрытых доплат.</p>
+      </div>
+      <div class="config-grid">
+        <div class="steps">
+          <section class="config-card step-1" id="step1" aria-labelledby="step1Title">
+            <div class="step-head"><span class="step-num">01 /</span><div class="step-title"><h3 id="step1Title">Серия дома и объём</h3><p id="step1Sub">Выберите проект — комплектацию, фундамент и участок настроим ниже.</p></div></div>
+            <div class="model-grid" id="modelChips"></div>
+            <div class="qty-block" id="qtyBlock" hidden>
+              <div class="qty-head">
+                <div><span class="qty-label">Количество модулей</span><span class="qty-note">Опт: 3–5 шт — 5% · 6–9 шт — 8% · 10–15 шт — 12%. Фундамент и терраса считаются на каждый модуль.</span></div>
+                <strong class="qty-value" id="qtyValue">1 шт.</strong>
+              </div>
+              <div class="qty-controls">
+                <button type="button" class="qty-btn" id="qtyMinus" aria-label="Уменьшить количество">−</button>
+                <input type="range" id="qtySlider" min="1" max="15" step="1" value="1" aria-label="Количество модулей">
+                <button type="button" class="qty-btn" id="qtyPlus" aria-label="Увеличить количество">+</button>
+              </div>
+              <div class="qty-footer"><span class="discount-badge" id="qtyDiscount">Опт от 3 модулей −5%</span></div>
+            </div>
+          </section>
+
+          <section class="config-card step-2" id="step2" aria-labelledby="step2Title">
+            <div class="step-head"><span class="step-num">02 /</span><div class="step-title"><h3 id="step2Title">Уровень комплектации</h3><p>От тёплой коробки на участке до полной чистовой отделки.</p></div></div>
+            <div class="tier-list">
+              <label class="tier-card"><input type="radio" name="tier" value="warm" checked><span class="tier-body"><span class="tier-top"><strong>Тёплый контур</strong><em class="tier-mark" id="tierMarkWarm">База</em></span><span class="tier-desc">Силовой каркас 145×45 мм, утепление 200 мм, двухкамерные стеклопакеты, кровля фальц, фасад лиственница.</span></span></label>
+              <label class="tier-card"><input type="radio" name="tier" value="comfort"><span class="tier-body"><span class="tier-top"><strong>Комфорт под ключ</strong><em class="tier-mark" id="tierMarkComfort">+22%</em></span><span class="tier-desc">Внутренняя отделка имитацией бруса, разводка электрики ГОСТ, санузел под ключ, конвекторы и бойлер.</span></span></label>
+              <label class="tier-card"><input type="radio" name="tier" value="premium"><span class="tier-body"><span class="tier-top"><strong>Премиум + Инженерия</strong><em class="tier-mark" id="tierMarkPremium">+36%</em></span><span class="tier-desc">Увеличенное остекление в пол, тёплый пол по контуру, рекуператор воздуха и управление отоплением со смартфона.</span></span></label>
+            </div>
+          </section>
+
+          <section class="config-card step-3" id="step3" aria-labelledby="step3Title">
+            <div class="step-head"><span class="step-num">03 /</span><div class="step-title"><h3 id="step3Title">Фундамент, участок и инженерия</h3><p>Расчёт доставки от цеха и автономных коммуникаций.</p></div></div>
+            <p class="subhead">Тип фундамента</p>
+            <div class="choice-grid">
+              <label class="choice-card"><input type="radio" name="foundation" value="piles" checked><span class="choice-body"><span class="choice-text"><strong>ЖБ-сваи 150×150 мм</strong><small>Монтаж за 1 день, подходит под перепады участка</small></span><em>+190 000 ₽</em></span></label>
+              <label class="choice-card"><input type="radio" name="foundation" value="slab"><span class="choice-body"><span class="choice-text"><strong>Монолитная ж/б плита</strong><small>Подготовка основания и разводка под тёплый пол</small></span><em>+480 000 ₽</em></span></label>
+            </div>
+            <div class="range-block">
+              <div class="range-head"><label for="kmSlider">Плечо доставки и работа автокрана</label><output id="kmOutput" for="kmSlider">60 км · 84 000 ₽</output></div>
+              <input type="range" id="kmSlider" min="0" max="300" step="5" value="60">
+              <p class="hint" id="kmHint">0–300 км · 1 400 ₽/км</p>
+            </div>
+            <p class="subhead">Инженерные сети и пристройки</p>
+            <div class="option-list">
+              <label class="option-card"><input type="checkbox" data-option="septic"><span class="option-check" aria-hidden="true"></span><span class="option-text"><strong>Станция биоочистки (септик)</strong><small>Рассчитана на 4–5 человек, монтаж под ключ</small></span><span class="option-price">+165 000 ₽</span></label>
+              <label class="option-card"><input type="checkbox" data-option="well"><span class="option-check" aria-hidden="true"></span><span class="option-text"><strong>Скважина с кессоном и насосом</strong><small>Обустройство водоснабжения до 50 м</small></span><span class="option-price">+185 000 ₽</span></label>
+              <label class="option-card"><input type="checkbox" data-option="terrace"><span class="option-check" aria-hidden="true"></span><span class="option-text"><strong>Открытая терраса 18 м² (лиственница)</strong><small>На общих сваях с домом</small></span><span class="option-price">+290 000 ₽</span></label>
+            </div>
+          </section>
+
+          <section class="config-card step-lead" id="step4" aria-labelledby="step4Title">
+            <div class="step-head"><span class="step-num">04 /</span><div class="step-title"><h3 id="step4Title">Зафиксировать смету и стоимость</h3><p>Спецификация сформируется сразу на экране — можно сохранить или отправить инженеру-сметчику в Telegram.</p></div></div>
+            <form id="leadForm" novalidate>
+              <div class="form-row">
+                <div class="field"><label for="leadName">Имя</label><input id="leadName" type="text" placeholder="Как к вам обращаться" autocomplete="name"></div>
+                <div class="field"><label for="leadContact">Телефон или Telegram</label><input id="leadContact" type="text" placeholder="+7 999 123-45-67 или @username" autocomplete="tel"></div>
+              </div>
+              <fieldset class="site-choice">
+                <legend>Статус участка</legend>
+                <div class="site-pills">
+                  <label class="site-pill"><input type="radio" name="site" value="Участок уже есть" checked><span>Участок в собственности</span></label>
+                  <label class="site-pill"><input type="radio" name="site" value="Подбираю"><span>Подбираю участок</span></label>
+                </div>
+              </fieldset>
+              <label class="consent-row" id="consentLabel">
+                <input type="checkbox" id="leadConsent">
+                <span class="consent-box" aria-hidden="true"></span>
+                <span class="consent-text">Даю <button type="button" class="legal-link" data-legal="consent">Согласие на обработку персональных данных</button> в соответствии с <button type="button" class="legal-link" data-legal="privacy">Политикой конфиденциальности (152-ФЗ)</button></span>
+              </label>
+              <p class="form-error" id="formError" role="alert" hidden></p>
+              <button type="submit" class="btn btn-primary btn-wide">Сформировать смету и PDF-ТЗ</button>
+              <p class="form-note">Предварительный расчёт не является публичной офертой (ст. 437 ГК РФ). Окончательная цена, тип фундамента и стоимость доставки фиксируются в договоре после выезда инженера на участок.</p>
+            </form>
+          </section>
+        </div>
+
+        <aside class="summary-aside" aria-label="Сводная смета">
+          <div class="summary-card">
+            <div class="summary-head"><div><span class="eyebrow">Спецификация</span><h3>Ваша смета</h3></div><span class="live-tag">пересчёт онлайн</span></div>
+            <div class="summary-model">
+              <strong id="sumModelName">Модуль-С 36</strong>
+              <span id="sumModelSpecs">36 м² · 1 спальня</span>
+              <div class="sum-tags"><span id="sumTierBadge">Тёплый контур</span><span id="sumQtyBadge" hidden>1 шт.</span></div>
+            </div>
+            <div class="sum-total"><span>Итого под ключ</span><strong id="sumTotal">2 350 000 ₽</strong><small id="sumTotalNote">Цена под ключ с фундаментом и доставкой</small></div>
+            <button type="button" class="break-toggle" id="breakdownToggle" aria-expanded="false" aria-controls="breakdown"><span id="breakdownLabel">Показать расшифровку</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+            <div class="breakdown" id="breakdown" hidden></div>
+            <div class="calc-panel" id="lifePanel">
+              <div class="panel-head"><span class="pill" id="mortgagePill">Семейная ипотека 6%</span><span class="panel-tag">Эскроу</span></div>
+              <div class="range-head"><label for="downSlider">Первый взнос</label><output id="downOutput" for="downSlider">30%</output></div>
+              <input type="range" id="downSlider" min="20" max="50" step="1" value="30">
+              <div class="payment-box"><span>Платёж в месяц</span><strong id="monthlyPay">~ 0 ₽/мес</strong><small id="loanInfo">Кредит и взнос</small></div>
+              <p class="hint" id="mortgageHint">Ставка 6% · срок 20 лет · эскроу-счёт. Деньги уходят застройщику только после приёмки дома.</p>
+            </div>
+            <div class="calc-panel" id="bizPanel" hidden>
+              <div class="panel-head"><span class="pill">Аренда · глэмпинг</span><span class="panel-tag">12 месяцев</span></div>
+              <div class="range-head"><label for="rateSlider">Средняя ставка</label><output id="rateOutput" for="rateSlider">7 500 ₽/сутки</output></div>
+              <input type="range" id="rateSlider" min="3000" max="16000" step="500" value="7500">
+              <div class="range-head"><label for="occSlider">Средняя загрузка</label><output id="occOutput" for="occSlider">70%</output></div>
+              <input type="range" id="occSlider" min="30" max="90" step="5" value="70">
+              <div class="roi-grid">
+                <div class="roi-box"><span>Прибыль в месяц</span><strong id="monthlyProfit">≈ 0 ₽</strong></div>
+                <div class="roi-box"><span>Окупаемость</span><strong id="payback">≈ 0 мес</strong></div>
+              </div>
+              <p class="biz-revenue" id="bizRevenue">Выручка ≈ 0 ₽/мес · расходы 28%</p>
+              <p class="hint">Оценка для круглогодичной аренды. Расходы на уборку, сервис и комиссии — 28% от выручки.</p>
+            </div>
+            <div class="summary-foot">Расчёт носит справочный характер и не является публичной офертой (ст. 437 ГК РФ). Итоговая стоимость фиксируется в договоре после проверки участка.</div>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <div class="footer-brand-col">
+      <div class="brand-badge footer-badge">
+        <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"><path d="M3 12L12 4l9 8"/><path d="M6 10v10h12V10"/></svg></span>
+        <span class="brand-name" id="brandFooter">СкандиДом</span>
+      </div>
+      <p>© 2026 <span id="brandFooterCopy">СкандиДом</span>. Проектирование, производство и монтаж модульных и каркасных домов по договору подряда и эскроу. Информация на сайте, калькуляторы и указанные цены носят справочный характер и ни при каких условиях не являются публичной офертой (ст. 437 ГК РФ).</p>
+      <div class="footer-legal">
+        <button type="button" data-legal="privacy">Политика конфиденциальности (152-ФЗ)</button>
+        <button type="button" data-legal="consent">Согласие на обработку персональных данных</button>
+      </div>
+    </div>
+    <div class="footer-contacts">
+      <a id="footerPhone" href="tel:+79990000000">+7 (999) 000-00-00</a>
+      <a id="footerTg" href="https://t.me/mikoil" target="_blank" rel="noopener">@mikoil</a>
+      <button type="button" class="footer-settings" id="openSettingsFooter"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 0 1 0 4h-.09c-.66 0-1.25.4-1.51 1z"/></svg>Админ-тарифы</button>
+    </div>
+  </div>
+</footer>
+
+<div class="modal-overlay" id="leadModal" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <button type="button" class="modal-close" id="modalClose" aria-label="Закрыть">×</button>
+    <div class="modal-head">
+      <span class="eyebrow" id="leadId">Расчёт № SD-24</span>
+      <h3 id="modalTitle">Предварительная смета и спецификация готовы</h3>
+      <p>Выбранные параметры, комплектация и расчёт финансирования собраны в один документ — отправьте его инженеру-сметчику или сохраните себе.</p>
+    </div>
+    <div class="modal-meta">
+      <span class="meta-chip good">CRM / Bitrix24 ready</span>
+      <span class="meta-chip" id="modalLeadChip">Клиент</span>
+      <span class="meta-chip" id="modalChannelChip">Telegram</span>
+    </div>
+    <div class="modal-preview"><pre id="modalSummary"></pre></div>
+    <div class="modal-actions">
+      <button type="button" class="btn btn-outline" id="copySummary"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg><span class="copy-label">Копировать спецификацию</span></button>
+      <a class="btn btn-primary" id="tgSend" href="https://t.me/mikoil" target="_blank" rel="noopener"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 3L10 14"/><path d="M21 3l-7 18-4-7-7-4 18-7z"/></svg><span>Отправить в отдел расчёта (Telegram)</span></a>
+    </div>
+    <p class="modal-manager" id="modalManagerLine">Инженер-сметчик СкандиДом: @mikoil · t.me/mikoil</p>
+    <p class="modal-note">Предварительный расчёт не является публичной офертой (ст. 437 ГК РФ). На боевом сайте заявка передаётся по API в Bitrix24 / amoCRM согласно 152-ФЗ.</p>
+  </div>
+</div>
+
+<div class="modal-overlay" id="legalModal" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="legalModalTitle">
+    <button type="button" class="modal-close" id="legalClose" aria-label="Закрыть">×</button>
+    <div class="modal-head">
+      <span class="eyebrow">Правовая информация · 152-ФЗ и ст. 437 ГК РФ</span>
+      <h3 id="legalModalTitle">Обработка персональных данных и условия расчёта</h3>
+    </div>
+    <div class="legal-tabs" role="tablist">
+      <button type="button" class="legal-tab is-active" data-legal-tab="privacy">Политика конфиденциальности (152-ФЗ)</button>
+      <button type="button" class="legal-tab" data-legal-tab="consent">Согласие на обработку ПД</button>
+    </div>
+    <div class="legal-body" id="legalBody"></div>
+  </div>
+</div>
+
+<div class="drawer-overlay" id="settingsOverlay" hidden></div>
+<aside class="drawer" id="settingsDrawer" aria-labelledby="settingsTitle" aria-hidden="true">
+  <div class="drawer-head">
+    <div><span class="eyebrow">Администрирование</span><h3 id="settingsTitle">Настройки тарифов</h3></div>
+    <button type="button" class="icon-close" id="closeSettings" aria-label="Закрыть настройки">×</button>
+  </div>
+  <p class="drawer-lead">Измените базовый множитель, наценки комплектаций, ставку ипотеки и тариф доставки — вся смета на сайте пересчитается автоматически.</p>
+  <div class="drawer-fields">
+    <label class="drawer-field"><span class="drawer-label">Множитель цены за м²</span><span class="input-affix"><input id="setBaseMult" type="number" step="0.01" min="0.5" max="2" inputmode="decimal"><b>×</b></span><small>Умножает базовую цену всех проектов</small></label>
+    <label class="drawer-field"><span class="drawer-label">Наценка «Комфорт под ключ»</span><span class="input-affix"><input id="setComfort" type="number" step="1" min="0" max="100" inputmode="decimal"><b>%</b></span><small>Добавляется к цене дома за отделку и инженерию</small></label>
+    <label class="drawer-field"><span class="drawer-label">Наценка «Премиум + Умный дом»</span><span class="input-affix"><input id="setPremium" type="number" step="1" min="0" max="100" inputmode="decimal"><b>%</b></span><small>Фальц, панорама, рекуператор, тёплый пол</small></label>
+    <label class="drawer-field"><span class="drawer-label">Ставка семейной ипотеки</span><span class="input-affix"><input id="setMortgage" type="number" step="0.1" min="0" max="30" inputmode="decimal"><b>%</b></span><small>Используется в расчёте платежа, срок 20 лет</small></label>
+    <label class="drawer-field"><span class="drawer-label">Транспорт и кран</span><span class="input-affix"><input id="setKm" type="number" step="50" min="0" max="10000" inputmode="numeric"><b>₽/км</b></span><small>Стоимость доставки за каждый километр от завода</small></label>
+  </div>
+  <div class="drawer-actions">
+    <button type="button" class="btn btn-primary btn-wide" id="applySettings">Применить ко всем расчётам</button>
+    <button type="button" class="btn btn-ghost btn-wide" id="resetSettings">Сбросить к базовым</button>
+  </div>
+  <p class="drawer-note">Значения сохраняются в браузере (localStorage) и применяются при следующем открытии страницы. Оптовые скидки 5–12% считаются автоматически от 3 модулей.</p>
+</aside>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  'use strict';
+  var $ = function(id){ return document.getElementById(id); };
+  function clamp(value, min, max, fallback){
+    var n = Number(value);
+    if(!isFinite(n)) return fallback;
+    return Math.min(max, Math.max(min, n));
+  }
+  function fmt(value){
+    var v = Math.round(Number(value) || 0);
+    var sign = v < 0 ? '−' : '';
+    return sign + String(Math.abs(v)).replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
+  }
+  function rub(value){ return fmt(value) + ' ₽'; }
+  function numStr(value){ return String(Math.round(Number(value) * 100) / 100).replace('.', ','); }
+  function setText(id, text){ var el = $(id); if(el) el.textContent = text; }
+  var ICONS = {
+    percent: '<path d="M19 5L5 19"/><circle cx="7.5" cy="7.5" r="2.5"/><circle cx="16.5" cy="16.5" r="2.5"/>',
+    shield: '<path d="M12 3l7 3v5.2c0 4.4-2.9 7.8-7 9.8-4.1-2-7-5.4-7-9.8V6l7-3z"/><path d="M9 12l2.2 2.2L15.2 10"/>',
+    clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.2 2"/>',
+    layers: '<path d="M12 3l9 5-9 5-9-5 9-5z"/><path d="M3 13l9 5 9-5"/>',
+    rocket: '<path d="M12 3c3 1.5 5 4.5 5 8 0 2.2-1 4.2-2.6 5.6L12 18l-2.4-1.4C8 15.2 7 13.2 7 11c0-3.5 2-6.5 5-8z"/><circle cx="12" cy="10" r="1.7"/><path d="M9.6 16.5L7 20l3.2-1.2M14.4 16.5L17 20l-3.2-1.2"/>',
+    chart: '<path d="M4 19V5"/><path d="M4 19h16"/><path d="M8 15l3.2-4.5 3 2.2L19 7"/>'
+  };
+  function icon(name){
+    var paths = ICONS[name] || '';
+    return '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + paths + '</svg>';
+  }
+
+  /* ---------- URL personalization ---------- */
+  var params = new URLSearchParams(window.location.search);
+  var brandRaw = (params.get('brand') || '').trim();
+  var brand = brandRaw ? brandRaw.slice(0, 48) : 'СкандиДом';
+  var tgRaw = (params.get('tg') || '').trim().replace(/^@+/, '').replace(/^(https?:\/\/)?(t\.me|telegram\.me)\//i, '').replace(/[^a-zA-Z0-9_]/g, '');
+  var tg = tgRaw || 'mikoil';
+  var phoneRaw = (params.get('phone') || '').trim();
+  var phone = phoneRaw ? phoneRaw.slice(0, 32) : '+7 (999) 000-00-00';
+  var tgBase = 'https://t.me/' + tg;
+
+  function applyPersonalization(){
+    setText('brandLogo', brand);
+    setText('brandHero', brand);
+    setText('brandFooter', brand);
+    setText('brandFooterCopy', brand);
+    document.title = brand + ' — модульные и каркасные дома под ключ с эскроу';
+    var meta = document.querySelector('meta[name="description"]');
+    if(meta) meta.setAttribute('content', brand + ': модульные и каркасные дома под ключ с эскроу. Семейная ипотека 6%, глэмпинг под аренду, онлайн-смета.');
+    var tel = phone.replace(/[^\d+]/g, '');
+    [['headerPhone', phone], ['heroPhone', phone], ['footerPhone', phone]].forEach(function(pair){
+      var el = $(pair[0]);
+      if(el){ el.textContent = pair[1]; el.href = 'tel:' + tel; }
+    });
+    var heroTg = $('heroTg');
+    if(heroTg){ heroTg.textContent = 'Telegram @' + tg; heroTg.href = tgBase; }
+    var footerTg = $('footerTg');
+    if(footerTg){ footerTg.textContent = '@' + tg; footerTg.href = tgBase; }
+  }
+
+  /* ---------- data ---------- */
+  var MODELS = [
+    { id:'modul-s36', name:'Модуль-С 36', area:36, beds:'1 спальня', base:2350000, badge:'Серия С-36', cats:['small'],
+      desc:'Компактный дом на свайном или плитном фундаменте: спальня, кухня-гостиная и санузел. Подходит для ПМЖ и гостевого размещения.', features:['6,0 × 6,0 м','Утепление 200 мм','Потолок 2,8 м','Сборка 30 дн.'] },
+    { id:'barn54', name:'Барн-54', area:54, beds:'2 спальни', base:3450000, badge:'Серия Барн', cats:['family'],
+      desc:'Двухмодульный барнхаус с антресолью, высоким остеклением фронтона и крытой террасой из лиственницы.', features:['9,0 × 6,0 м','Фальц-кровля','Второй свет','Сборка 40 дн.'] },
+    { id:'skandi70', name:'Сканди-70', area:70, beds:'2–3 спальни', base:4390000, badge:'Серия Сканди', cats:['family'],
+      desc:'Одноэтажный тёплый дом с панорамной кухней-гостиной, двумя спальнями и террасой по периметру.', features:['11,5 × 6,2 м','Утепление 200 мм','Эскроу Сбер/Дом.РФ','Сборка 45 дн.'] },
+    { id:'hitek85', name:'Хай-Тек 85', area:85, beds:'3 спальни + терраса', base:5490000, badge:'Серия Хай-Тек', cats:['family'],
+      desc:'Трёхмодульный дом с плоской мембранной кровлей, угловым остеклением и встроенной террасой 18 м² под навесом.', features:['12,0 × 7,5 м','Утепление 250 мм','Терраса 18 м²','Сборка 50 дн.'] },
+    { id:'glamping-duo28', name:'Глэмпинг-Дуо 28', area:28, beds:'Студия под аренду', base:1890000, badge:'Серия Профи', cats:['small','glamping'],
+      desc:'Круглогодичный арендный модуль с панорамной стеной на подиуме. Отгружается с полной отделкой и мебелью.', features:['7,0 × 4,0 м','Зима до −35 °C','Опт от 3 шт.','Отгрузка 35 дн.'] }
+  ];
+  var MODEL_MAP = {};
+  MODELS.forEach(function(m){ MODEL_MAP[m.id] = m; });
+  var FOUNDATION = {
+    piles:{ label:'ЖБ-сваи', price:190000 },
+    slab:{ label:'Монолитная плита', price:480000 }
+  };
+  var OPTION_PRICES = { septic:165000, well:185000, terrace:290000 };
+  var TIERS = {
+    warm:{ label:'Тёплый контур' },
+    comfort:{ label:'Комфорт под ключ' },
+    premium:{ label:'Премиум + Умный дом' }
+  };
+  var DEFAULT_SETTINGS = { baseMult:1, comfortPct:22, premiumPct:36, mortgageRate:6, kmPrice:1400 };
+  var STORAGE_KEY = 'skandi_house_demo_settings_v1';
+
+  function loadSettings(){
+    try{
+      var raw = window.localStorage.getItem(STORAGE_KEY);
+      if(raw){
+        var p = JSON.parse(raw);
+        if(p && typeof p === 'object'){
+          return {
+            baseMult: clamp(p.baseMult, 0.5, 2, DEFAULT_SETTINGS.baseMult),
+            comfortPct: clamp(p.comfortPct, 0, 100, DEFAULT_SETTINGS.comfortPct),
+            premiumPct: clamp(p.premiumPct, 0, 100, DEFAULT_SETTINGS.premiumPct),
+            mortgageRate: clamp(p.mortgageRate, 0, 30, DEFAULT_SETTINGS.mortgageRate),
+            kmPrice: clamp(p.kmPrice, 0, 10000, DEFAULT_SETTINGS.kmPrice)
+          };
+        }
+      }
+    }catch(e){}
+    return {
+      baseMult: DEFAULT_SETTINGS.baseMult, comfortPct: DEFAULT_SETTINGS.comfortPct, premiumPct: DEFAULT_SETTINGS.premiumPct,
+      mortgageRate: DEFAULT_SETTINGS.mortgageRate, kmPrice: DEFAULT_SETTINGS.kmPrice
+    };
+  }
+  function saveSettings(){
+    try{ window.localStorage.setItem(STORAGE_KEY, JSON.stringify(settings)); }catch(e){}
+  }
+  var settings = loadSettings();
+
+  var state = {
+    mode:'life', filter:'all', modelId:'modul-s36', qty:1, tier:'warm', foundation:'piles', km:60,
+    septic:false, well:false, terrace:false, down:30, dailyRate:7500, occupancy:70, breakdownOpen:false
+  };
+
+  var MODE_COPY = {
+    life:{
+      label:'Для жизни (ИЖС / Эскроу)',
+      eyebrow:'Собственное производство · Сборка на участке 2–3 дня',
+      capTitle:'Серия «Сканди-70» · 70 м²',
+      capSub:'Утепление 200 мм · панорамное остекление · терраса лиственница'
+    },
+    business:{
+      label:'Для бизнеса (Глэмпинг / Опт)',
+      eyebrow:'Серийные отгрузки для турбаз и девелоперов · 45 дней',
+      capTitle:'Поставка модулей партиями от 3 шт.',
+      capSub:'Оптовая скидка 5–12% · круглогодичная эксплуатация до −35 °C'
+    }
+  };
+  var BENEFITS = {
+    life:[
+      { num:'200 мм', title:'Утепление Knauf / Paroc', text:'Тёплый контур с пароизоляцией для круглогодичного ПМЖ до −35 °C.' },
+      { num:'45 дней', title:'Сборка в тёплом цеху', text:'Монтаж готовых модулей на свайный или плитный фундамент за 2–3 дня.' },
+      { num:'6% · Эскроу', title:'Сбер, Дом.РФ, ВТБ', text:'Оплата по договору подряда через защищённый банковский эскроу-счёт.' },
+      { num:'5 лет', title:'Гарантия и смета', text:'Фиксированная цена комплектации в договоре без доплат на стройке.' }
+    ],
+    business:[
+      { num:'до −12%', title:'Оптовый прайс от 3 шт.', text:'Прогрессивная скидка на домокомплекты, монтаж и единую инженерную сеть.' },
+      { num:'45 дней', title:'Отгрузка к сезону', text:'Серийная сборка в цеху позволяет запустить базу отдыха за полтора месяца.' },
+      { num:'−35 °C', title:'Круглогодичная загрузка', text:'Отсутствие простоев в зимний период за счёт энергоэффективного контура.' },
+      { num:'3–5 лет', title:'Средний срок окупаемости', text:'Рассчитайте валовую выручку и чистую прибыль в калькуляторе ниже.' }
+    ]
+  };
+
+  var PHOTO_MAP = {
+    'modul-s36': 'img/modul-s36.jpg',
+    'barn54': 'img/barn54.jpg',
+    'skandi70': 'img/skandi70.jpg',
+    'hitek85': 'img/hitek85.jpg',
+    'glamping-duo28': 'img/glamping-duo28.jpg'
+  };
+  function houseArt(id){
+    var m = MODEL_MAP[id] || MODELS[0];
+    var src = PHOTO_MAP[id] || 'img/skandi70.jpg';
+    return '<img src="' + src + '" alt="Проект ' + m.name + '" loading="lazy">';
+  }
+
+  /* ---------- calculations ---------- */
+  function adjustedBase(model){
+    return Math.max(1000, Math.round(model.base * settings.baseMult / 1000) * 1000);
+  }
+  function wholesaleFor(qty){
+    if(qty >= 10) return 12;
+    if(qty >= 6) return 8;
+    if(qty >= 3) return 5;
+    return 0;
+  }
+  function tierPctFor(tier){
+    if(tier === 'comfort') return settings.comfortPct;
+    if(tier === 'premium') return settings.premiumPct;
+    return 0;
+  }
+  function calc(){
+    var model = MODEL_MAP[state.modelId] || MODELS[0];
+    var base = adjustedBase(model);
+    var qty = state.mode === 'business' ? state.qty : 1;
+    var tier = TIERS[state.tier];
+    var tierPct = tierPctFor(state.tier);
+    var baseTotal = base * qty;
+    var tierAddUnit = Math.round(base * tierPct / 100);
+    var tierTotal = tierAddUnit * qty;
+    var houseGross = baseTotal + tierTotal;
+    var discountPct = wholesaleFor(qty);
+    var discount = Math.round(houseGross * discountPct / 100);
+    var found = FOUNDATION[state.foundation];
+    var foundationTotal = found.price * qty;
+    var septic = state.septic ? OPTION_PRICES.septic : 0;
+    var well = state.well ? OPTION_PRICES.well : 0;
+    var terrace = state.terrace ? OPTION_PRICES.terrace * qty : 0;
+    var transport = Math.round(state.km * settings.kmPrice);
+    var total = baseTotal + tierTotal - discount + foundationTotal + septic + well + terrace + transport;
+    var items = [];
+    items.push({ label:'Дом «' + model.name + '»' + (qty > 1 ? ' × ' + qty : ''), value: baseTotal });
+    if(tierTotal > 0) items.push({ label:'Комплектация «' + tier.label + '» (+' + numStr(tierPct) + '%)' + (qty > 1 ? ' × ' + qty : ''), value: tierTotal });
+    if(discount > 0) items.push({ label:'Оптовая скидка ' + discountPct + '%', value: -discount, negative: true });
+    items.push({ label:'Фундамент: ' + found.label + (qty > 1 ? ' × ' + qty : ''), value: foundationTotal });
+    if(septic > 0) items.push({ label:'Автономный септик', value: septic });
+    if(well > 0) items.push({ label:'Скважина с кессоном', value: well });
+    if(terrace > 0) items.push({ label:'Терраса 18 м²' + (qty > 1 ? ' × ' + qty : ''), value: terrace });
+    items.push({ label:'Доставка и кран · ' + state.km + ' км', value: transport });
+    var downAmount = Math.round(total * state.down / 100);
+    var loan = total - downAmount;
+    var monthlyRate = settings.mortgageRate / 100 / 12;
+    var months = 240;
+    var monthly = loan <= 0 ? 0 : (monthlyRate === 0 ? loan / months : loan * monthlyRate / (1 - Math.pow(1 + monthlyRate, -months)));
+    var monthlyRevenue = Math.round(state.dailyRate * 30.4 * (state.occupancy / 100) * qty);
+    var expenses = Math.round(monthlyRevenue * 0.28);
+    var monthlyProfit = monthlyRevenue - expenses;
+    var payback = monthlyProfit > 0 ? Math.ceil(total / monthlyProfit) : Infinity;
+    return {
+      model:model, base:base, qty:qty, tier:tier, tierPct:tierPct, baseTotal:baseTotal, tierAddUnit:tierAddUnit, tierTotal:tierTotal,
+      houseGross:houseGross, discountPct:discountPct, discount:discount, foundation:found, foundationTotal:foundationTotal,
+      septic:septic, well:well, terrace:terrace, transport:transport, total:total, items:items,
+      downAmount:downAmount, loan:loan, monthly:Math.round(monthly), monthlyRevenue:monthlyRevenue, expenses:expenses,
+      monthlyProfit:monthlyProfit, payback:payback
+    };
+  }
+
+  /* ---------- rendering ---------- */
+  function updateTierLabels(){
+    setText('tierMarkWarm', '×1.0');
+    setText('tierMarkComfort', '+' + numStr(settings.comfortPct) + '%');
+    setText('tierMarkPremium', '+' + numStr(settings.premiumPct) + '%');
+  }
+  function updateMortgageLabels(){
+    setText('mortgagePill', 'Семейная ипотека ' + numStr(settings.mortgageRate) + '%');
+    setText('mortgageHint', 'Ставка ' + numStr(settings.mortgageRate) + '% · срок 20 лет · эскроу-счёт. Деньги уходят застройщику только после приёмки дома.');
+  }
+  function updateKmHint(){
+    setText('kmHint', '0–300 км · ' + rub(settings.kmPrice) + '/км');
+  }
+  function renderBenefits(){
+    var list = BENEFITS[state.mode] || BENEFITS.life;
+    $('benefits').innerHTML = list.map(function(b){
+      return '<article class="benefit-card"><span class="benefit-num">' + b.num + '</span><strong>' + b.title + '</strong><p>' + b.text + '</p></article>';
+    }).join('');
+  }
+  function updateModeUI(){
+    var copy = MODE_COPY[state.mode];
+    document.querySelectorAll('.mode-btn').forEach(function(btn){
+      var on = btn.getAttribute('data-mode') === state.mode;
+      btn.classList.toggle('is-active', on);
+      btn.setAttribute('aria-selected', on ? 'true' : 'false');
+    });
+    document.body.setAttribute('data-mode', state.mode);
+    setText('heroEyebrow', copy.eyebrow);
+    setText('heroCaptionTitle', copy.capTitle);
+    setText('heroCaptionSub', copy.capSub);
+    setText('step1Sub', state.mode === 'business'
+      ? 'Выберите модель и количество модулей — оптовая скидка применится автоматически.'
+      : 'Выберите серию — уровень отделки, фундамент и участок настроим ниже.');
+    renderBenefits();
+  }
+  function renderProjects(){
+    var list = MODELS.filter(function(m){
+      if(state.filter === 'small') return m.area <= 50;
+      if(state.filter === 'family') return m.cats.indexOf('family') !== -1;
+      if(state.filter === 'glamping') return m.cats.indexOf('glamping') !== -1;
+      return true;
+    });
+    $('projectsGrid').innerHTML = list.map(function(m){
+      var base = adjustedBase(m);
+      return '<article class="project-card' + (m.id === 'glamping-duo28' ? ' wide' : '') + '">' +
+        '<div class="house-art" data-img="' + m.id + '">' + houseArt(m.id) +
+        '<span class="art-badge">' + m.area + ' м²</span><span class="art-tag">' + m.badge + '</span></div>' +
+        '<div class="project-body"><h3>' + m.name + '</h3><p class="project-desc">' + m.desc + '</p>' +
+        '<div class="project-chips">' + m.features.map(function(f){ return '<span>' + f + '</span>'; }).join('') + '</div>' +
+        '<div class="project-foot"><div class="price-block"><span class="price-from">от</span><strong>' + rub(base) + '</strong><small>' + fmt(Math.round(base / m.area)) + ' ₽/м²</small></div>' +
+        '<button type="button" class="btn btn-primary btn-small" data-configure="' + m.id + '">Настроить комплектацию</button></div></div></article>';
+    }).join('');
+  }
+  function updateRangeFill(el){
+    if(!el) return;
+    var min = Number(el.min) || 0, max = Number(el.max) || 100, val = Number(el.value) || 0;
+    var pct = max === min ? 0 : ((val - min) / (max - min)) * 100;
+    el.style.setProperty('--fill', pct + '%');
+  }
+  function updateQtyUI(){
+    var qty = state.qty;
+    setText('qtyValue', qty + ' шт.');
+    var slider = $('qtySlider');
+    if(slider){ slider.value = qty; updateRangeFill(slider); }
+    var minus = $('qtyMinus'), plus = $('qtyPlus');
+    if(minus) minus.disabled = qty <= 1;
+    if(plus) plus.disabled = qty >= 15;
+    var badge = $('qtyDiscount');
+    if(badge){
+      var d = wholesaleFor(qty);
+      badge.textContent = d ? 'Оптовая скидка −' + d + '%' : 'Опт от 3 модулей −5%';
+      badge.classList.toggle('is-on', d > 0);
+    }
+  }
+  function renderStep1(){
+    $('modelChips').innerHTML = MODELS.map(function(m){
+      var active = m.id === state.modelId;
+      return '<button type="button" class="model-chip' + (active ? ' is-active' : '') + '" data-model="' + m.id + '" aria-pressed="' + (active ? 'true' : 'false') + '">' +
+        '<span class="chip-name">' + m.name + '</span><span class="chip-meta">' + m.area + ' м² · ' + m.beds + '</span>' +
+        '<span class="chip-price">' + rub(adjustedBase(m)) + '</span></button>';
+    }).join('');
+    $('qtyBlock').hidden = state.mode !== 'business';
+    updateQtyUI();
+  }
+  function renderSummary(){
+    var c = calc();
+    setText('sumModelName', c.model.name);
+    setText('sumModelSpecs', c.model.area + ' м² · ' + c.model.beds);
+    setText('sumTierBadge', c.tier.label);
+    var qtyBadge = $('sumQtyBadge');
+    if(qtyBadge){ qtyBadge.hidden = state.mode !== 'business'; qtyBadge.textContent = c.qty + ' шт.'; }
+    setText('sumTotal', rub(c.total));
+    var note;
+    if(state.mode === 'business') note = c.discountPct > 0 ? 'Оптовая скидка ' + c.discountPct + '% уже учтена' : 'Опт от 3 модулей: скидка 5%';
+    else note = 'Цена под ключ с фундаментом и доставкой';
+    setText('sumTotalNote', note);
+    $('breakdown').innerHTML = c.items.map(function(item){
+      return '<div class="break-row' + (item.negative ? ' is-negative' : '') + '"><span>' + item.label + '</span><strong>' + rub(item.value) + '</strong></div>';
+    }).join('');
+    setText('kmOutput', state.km + ' км · ' + rub(state.km * settings.kmPrice));
+    $('lifePanel').hidden = state.mode !== 'life';
+    $('bizPanel').hidden = state.mode !== 'business';
+    if(state.mode === 'life'){
+      setText('downOutput', state.down + '%');
+      setText('monthlyPay', '~ ' + fmt(c.monthly) + ' ₽/мес');
+      setText('loanInfo', 'Кредит ' + rub(c.loan) + ' · взнос ' + rub(c.downAmount) + ' (' + state.down + '%)');
+    }else{
+      setText('rateOutput', fmt(state.dailyRate) + ' ₽/сутки');
+      setText('occOutput', state.occupancy + '%');
+      setText('monthlyProfit', '≈ ' + fmt(c.monthlyProfit) + ' ₽');
+      setText('payback', isFinite(c.payback) ? '≈ ' + c.payback + ' мес' : '—');
+      setText('bizRevenue', 'Выручка ≈ ' + fmt(c.monthlyRevenue) + ' ₽/мес · расходы 28%');
+    }
+  }
+  function updateBreakdownVisibility(){
+    $('breakdown').hidden = !state.breakdownOpen;
+    var btn = $('breakdownToggle');
+    btn.setAttribute('aria-expanded', state.breakdownOpen ? 'true' : 'false');
+    setText('breakdownLabel', state.breakdownOpen ? 'Скрыть расшифровку' : 'Показать расшифровку');
+  }
+  function renderAll(){
+    updateTierLabels();
+    updateMortgageLabels();
+    updateKmHint();
+    renderProjects();
+    renderStep1();
+    renderSummary();
+  }
+  function setMode(mode){
+    if(mode !== 'life' && mode !== 'business') return;
+    if(state.mode === mode) return;
+    state.mode = mode;
+    updateModeUI();
+    renderStep1();
+    renderSummary();
+  }
+  function changeQty(delta){
+    var next = Math.min(15, Math.max(1, state.qty + delta));
+    if(next === state.qty) return;
+    state.qty = next;
+    updateQtyUI();
+    renderSummary();
+  }
+  function fillSettingsInputs(){
+    $('setBaseMult').value = settings.baseMult;
+    $('setComfort').value = settings.comfortPct;
+    $('setPremium').value = settings.premiumPct;
+    $('setMortgage').value = settings.mortgageRate;
+    $('setKm').value = settings.kmPrice;
+  }
+  function readSettingsInputs(){
+    return {
+      baseMult: clamp(parseFloat($('setBaseMult').value), 0.5, 2, DEFAULT_SETTINGS.baseMult),
+      comfortPct: clamp(parseFloat($('setComfort').value), 0, 100, DEFAULT_SETTINGS.comfortPct),
+      premiumPct: clamp(parseFloat($('setPremium').value), 0, 100, DEFAULT_SETTINGS.premiumPct),
+      mortgageRate: clamp(parseFloat($('setMortgage').value), 0, 30, DEFAULT_SETTINGS.mortgageRate),
+      kmPrice: clamp(parseFloat($('setKm').value), 0, 10000, DEFAULT_SETTINGS.kmPrice)
+    };
+  }
+
+  /* ---------- lead handoff ---------- */
+  var lastLeadSummary = '';
+  var lastFocused = null;
+  function buildSummary(lead, leadId){
+    var c = calc();
+    var tierLabel = c.tier.label + (c.tierPct > 0 ? ' (+' + numStr(c.tierPct) + '%)' : '');
+    var ops = [];
+    if(state.septic) ops.push('Автономный септик');
+    if(state.well) ops.push('Скважина с кессоном');
+    if(state.terrace) ops.push('Терраса 18 м²');
+    var lines = [];
+    lines.push('СМЕТА-ЗАЯВКА · ' + brand);
+    lines.push('№ ' + leadId + ' · ' + new Date().toLocaleString('ru-RU', { day:'2-digit', month:'2-digit', year:'numeric', hour:'2-digit', minute:'2-digit' }));
+    lines.push('Режим: ' + MODE_COPY[state.mode].label);
+    lines.push('Клиент: ' + lead.name);
+    lines.push('Контакт: ' + lead.contact);
+    lines.push('Участок: ' + lead.site);
+    lines.push('');
+    lines.push('ПРОЕКТ');
+    lines.push('Модель: ' + c.model.name + ' — ' + c.model.area + ' м², ' + c.model.beds);
+    lines.push('Количество: ' + c.qty + ' шт.' + (c.discountPct > 0 ? ' · оптовая скидка ' + c.discountPct + '%' : ''));
+    lines.push('Комплектация: ' + tierLabel);
+    lines.push('Фундамент: ' + c.foundation.label + (c.qty > 1 ? ' × ' + c.qty : ''));
+    lines.push('Удалённость от завода: ' + state.km + ' км');
+    lines.push('Доп. опции: ' + (ops.length ? ops.join(', ') : 'не выбраны'));
+    lines.push('');
+    lines.push('РАСЧЁТ');
+    c.items.forEach(function(item){ lines.push('• ' + item.label + ': ' + rub(item.value)); });
+    lines.push('ИТОГО ПОД КЛЮЧ: ' + rub(c.total));
+    lines.push('');
+    if(state.mode === 'life'){
+      lines.push('ФИНАНСИРОВАНИЕ');
+      lines.push('Семейная ипотека ' + numStr(settings.mortgageRate) + '% · срок 20 лет · первый взнос ' + state.down + '% (' + rub(c.downAmount) + ')');
+      lines.push('Платёж: ~' + fmt(c.monthly) + ' ₽/мес · эскроу-счёт');
+    }else{
+      lines.push('АРЕНДНАЯ МОДЕЛЬ');
+      lines.push('Ставка: ' + fmt(state.dailyRate) + ' ₽/сутки · загрузка ' + state.occupancy + '%');
+      lines.push('Выручка: ~' + rub(c.monthlyRevenue) + '/мес · прибыль: ~' + rub(c.monthlyProfit) + '/мес');
+      lines.push('Окупаемость: ' + (isFinite(c.payback) ? '~' + c.payback + ' мес' : '—'));
+    }
+    lines.push('');
+    lines.push('МЕНЕДЖЕР');
+    lines.push(brand + ' · ' + phone);
+    lines.push('Telegram: https://t.me/' + tg);
+    lines.push('');
+    lines.push('ПРИМЕЧАНИЕ: Предварительный расчёт не является публичной офертой (ст. 437 ГК РФ). Окончательная цена фиксируется в договоре подряда после выезда на участок.');
+    return lines.join('\n');
+  }
+  function openLeadModal(lead){
+    var leadId = 'SD-' + Date.now().toString(36).slice(-5).toUpperCase();
+    lastLeadSummary = buildSummary(lead, leadId);
+    setText('leadId', 'Заявка № ' + leadId);
+    setText('modalLeadChip', 'Клиент: ' + lead.name);
+    setText('modalChannelChip', 'Канал: Telegram @' + tg);
+    $('modalSummary').textContent = lastLeadSummary;
+    $('modalManagerLine').textContent = 'Менеджер ' + brand + ': @' + tg + ' · t.me/' + tg;
+    $('tgSend').href = 'https://t.me/' + tg + '?text=' + encodeURIComponent(lastLeadSummary);
+    lastFocused = document.activeElement;
+    $('leadModal').hidden = false;
+    document.body.classList.add('modal-open');
+    $('copySummary').querySelector('.copy-label').textContent = 'Копировать смету';
+    $('modalClose').focus();
+  }
+  function closeModal(){
+    if($('leadModal').hidden) return;
+    $('leadModal').hidden = true;
+    document.body.classList.remove('modal-open');
+    if(lastFocused && lastFocused.focus) lastFocused.focus();
+  }
+  function showToast(message){
+    var toast = $('toast');
+    toast.textContent = message;
+    toast.classList.add('show');
+    clearTimeout(showToast._timer);
+    showToast._timer = setTimeout(function(){ toast.classList.remove('show'); }, 2600);
+  }
+  function fallbackCopy(text){
+    try{
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.top = '0';
+      ta.style.left = '-9999px';
+      document.body.appendChild(ta);
+      ta.select();
+      ta.setSelectionRange(0, ta.value.length);
+      var ok = document.execCommand('copy');
+      ta.remove();
+      return ok;
+    }catch(e){ return false; }
+  }
+  async function copyText(text){
+    if(navigator.clipboard && window.isSecureContext){
+      try{ await navigator.clipboard.writeText(text); return true; }catch(e){}
+    }
+    return fallbackCopy(text);
+  }
+
+  /* ---------- settings drawer ---------- */
+  var drawerReturnFocus = null;
+  function openSettings(){
+    drawerReturnFocus = document.activeElement;
+    fillSettingsInputs();
+    $('settingsOverlay').hidden = false;
+    var drawer = $('settingsDrawer');
+    drawer.classList.add('open');
+    drawer.setAttribute('aria-hidden', 'false');
+    document.body.classList.add('drawer-open');
+    setTimeout(function(){ $('setBaseMult').focus(); }, 260);
+  }
+  function closeSettings(){
+    $('settingsOverlay').hidden = true;
+    var drawer = $('settingsDrawer');
+    drawer.classList.remove('open');
+    drawer.setAttribute('aria-hidden', 'true');
+    document.body.classList.remove('drawer-open');
+    if(drawerReturnFocus && drawerReturnFocus.focus) drawerReturnFocus.focus();
+  }
+  function applySettings(){
+    settings = readSettingsInputs();
+    saveSettings();
+    renderAll();
+    closeSettings();
+    showToast('Тарифы обновлены — все расчёты пересчитаны');
+  }
+
+  /* ---------- events ---------- */
+  function bindEvents(){
+    document.querySelectorAll('.mode-btn').forEach(function(btn){
+      btn.addEventListener('click', function(){ setMode(btn.getAttribute('data-mode')); });
+    });
+    document.querySelectorAll('.filter-pill').forEach(function(btn){
+      btn.addEventListener('click', function(){
+        state.filter = btn.getAttribute('data-filter');
+        document.querySelectorAll('.filter-pill').forEach(function(b){
+          var on = b === btn;
+          b.classList.toggle('is-active', on);
+          b.setAttribute('aria-pressed', on ? 'true' : 'false');
+        });
+        renderProjects();
+      });
+    });
+    $('projectsGrid').addEventListener('click', function(e){
+      var btn = e.target.closest('[data-configure]');
+      if(!btn) return;
+      state.modelId = btn.getAttribute('data-configure');
+      renderStep1();
+      renderSummary();
+      $('configurator').scrollIntoView({ behavior:'smooth', block:'start' });
+      var step1 = $('step1');
+      step1.classList.remove('flash');
+      void step1.offsetWidth;
+      step1.classList.add('flash');
+    });
+    $('modelChips').addEventListener('click', function(e){
+      var btn = e.target.closest('[data-model]');
+      if(!btn) return;
+      state.modelId = btn.getAttribute('data-model');
+      renderStep1();
+      renderSummary();
+    });
+    $('qtyMinus').addEventListener('click', function(){ changeQty(-1); });
+    $('qtyPlus').addEventListener('click', function(){ changeQty(1); });
+    $('qtySlider').addEventListener('input', function(e){
+      state.qty = clamp(Math.round(Number(e.target.value)), 1, 15, 1);
+      updateQtyUI();
+      renderSummary();
+    });
+    document.querySelectorAll('input[name="tier"]').forEach(function(el){
+      el.addEventListener('change', function(){ if(el.checked){ state.tier = el.value; renderSummary(); } });
+    });
+    document.querySelectorAll('input[name="foundation"]').forEach(function(el){
+      el.addEventListener('change', function(){ if(el.checked){ state.foundation = el.value; renderSummary(); } });
+    });
+    $('kmSlider').addEventListener('input', function(e){
+      state.km = clamp(Math.round(Number(e.target.value)), 0, 300, 0);
+      updateRangeFill(e.target);
+      renderSummary();
+    });
+    document.querySelectorAll('[data-option]').forEach(function(el){
+      el.addEventListener('change', function(){
+        var key = el.getAttribute('data-option');
+        state[key] = el.checked;
+        renderSummary();
+      });
+    });
+    $('downSlider').addEventListener('input', function(e){
+      state.down = clamp(Math.round(Number(e.target.value)), 20, 50, 30);
+      updateRangeFill(e.target);
+      renderSummary();
+    });
+    $('rateSlider').addEventListener('input', function(e){
+      state.dailyRate = clamp(Math.round(Number(e.target.value)), 3000, 16000, 7500);
+      updateRangeFill(e.target);
+      renderSummary();
+    });
+    $('occSlider').addEventListener('input', function(e){
+      state.occupancy = clamp(Math.round(Number(e.target.value)), 30, 90, 70);
+      updateRangeFill(e.target);
+      renderSummary();
+    });
+    $('breakdownToggle').addEventListener('click', function(){
+      state.breakdownOpen = !state.breakdownOpen;
+      updateBreakdownVisibility();
+    });
+    $('leadForm').addEventListener('submit', function(e){
+      e.preventDefault();
+      var nameEl = $('leadName'), contactEl = $('leadContact'), consentEl = $('leadConsent'), consentRow = $('consentLabel'), err = $('formError');
+      var name = nameEl.value.trim(), contact = contactEl.value.trim();
+      var siteEl = document.querySelector('input[name="site"]:checked');
+      var site = siteEl ? siteEl.value : 'Участок уже есть';
+      var bad = false;
+      if(name.length < 2){ nameEl.classList.add('is-invalid'); bad = true; } else nameEl.classList.remove('is-invalid');
+      if(contact.length < 3){ contactEl.classList.add('is-invalid'); bad = true; } else contactEl.classList.remove('is-invalid');
+      if(bad){
+        err.textContent = 'Укажите имя и контакт для связи — телефон или Telegram.';
+        err.hidden = false;
+        (name.length < 2 ? nameEl : contactEl).focus();
+        return;
+      }
+      if(!consentEl.checked){
+        consentRow.classList.add('is-invalid');
+        err.textContent = 'Подтвердите согласие на обработку персональных данных (152-ФЗ).';
+        err.hidden = false;
+        consentEl.focus();
+        return;
+      }
+      consentRow.classList.remove('is-invalid');
+      err.hidden = true;
+      openLeadModal({ name:name, contact:contact, site:site });
+    });
+    ['leadName', 'leadContact'].forEach(function(id){
+      var el = $(id);
+      el.addEventListener('input', function(){
+        el.classList.remove('is-invalid');
+        $('formError').hidden = true;
+      });
+    });
+    $('leadConsent').addEventListener('change', function(){
+      if(this.checked) $('consentLabel').classList.remove('is-invalid');
+      $('formError').hidden = true;
+    });
+    function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+    function renderLegalDoc(tab){
+      document.querySelectorAll('.legal-tab').forEach(function(t){
+        t.classList.toggle('is-active', t.getAttribute('data-legal-tab') === tab);
+      });
+      var b = esc(brand), ph = esc(phone), tgh = esc(tg);
+      var html = '';
+      if(tab === 'consent'){
+        html = '<h4>Согласие на обработку персональных данных</h4>' +
+          '<p>Оставляя заявку в онлайн-калькуляторе компании «' + b + '», субъект персональных данных (далее — Пользователь), действуя свободно, своей волей и в своём интересе, предоставляет согласие на обработку своих персональных данных в соответствии с Федеральным законом № 152-ФЗ «О персональных данных».</p>' +
+          '<h4>1. Перечень обрабатываемых данных</h4>' +
+          '<p>Имя, контактный номер телефона и/или имя пользователя (никнейм) в мессенджере Telegram, а также параметры предварительного расчёта объекта (выбранная серия дома, комплектация, тип фундамента, расстояние доставки, статус участка).</p>' +
+          '<h4>2. Цели обработки</h4>' +
+          '<p>Формирование предварительной строительной сметы и спецификации, подготовка коммерческого предложения, уточнение инженерно-геологических условий участка и обратная связь с Пользователем по указанному контакту (' + ph + ', @' + tgh + ').</p>' +
+          '<h4>3. Срок и отзыв согласия</h4>' +
+          '<p>Согласие действует до достижения целей обработки либо до момента отзыва Пользователем путём направления обращения по контактным каналам «' + b + '». Обработка осуществляется с использованием средств автоматизации и без передачи третьим лицам, за исключением случаев, предусмотренных законодательством РФ и счётом эскроу при ипотечном оформлении с согласия клиента.</p>';
+      }else{
+        html = '<h4>Политика обработки персональных данных (152-ФЗ)</h4>' +
+          '<p>Настоящая Политика определяет порядок обработки и защиты персональных данных пользователей сервиса расчёта стоимости строительства компании «' + b + '» (далее — Оператор) в соответствии с требованиями Федерального закона от 27.07.2006 № 152-ФЗ.</p>' +
+          '<h4>1. Принципы и правовые основания</h4>' +
+          '<p>Оператор обрабатывает только те персональные данные, которые необходимы для формирования предварительной сметы и консультации по строительству. Данные не распространяются публично и не передаются сторонним организациям в рекламных целях.</p>' +
+          '<h4>2. Порядок хранения и защиты</h4>' +
+          '<p>При интеграции калькулятора с CRM-системой Оператора (Bitrix24 / amoCRM) передача сведений выполняется по защищённому протоколу HTTPS на серверы на территории РФ. Пользователь вправе запросить уточнение, блокирование или удаление своих данных.</p>' +
+          '<h4>3. Не является публичной офертой (ст. 437 ГК РФ)</h4>' +
+          '<p>Все расчёты стоимости домов, комплектаций, фундамента, логистики, а также ориентировочные расчёты ипотечных платежей и доходности носят исключительно справочный (предварительный) характер и не являются публичной офертой по смыслу ст. 437 Гражданского кодекса РФ. Итоговая стоимость и сроки строительства определяются индивидуальным договором подряда.</p>';
+      }
+      $('legalBody').innerHTML = html;
+    }
+    var legalReturnFocus = null;
+    function openLegalModal(tab){
+      legalReturnFocus = document.activeElement;
+      renderLegalDoc(tab || 'privacy');
+      $('legalModal').hidden = false;
+      document.body.classList.add('modal-open');
+      $('legalClose').focus();
+    }
+    function closeLegalModal(){
+      if($('legalModal').hidden) return;
+      $('legalModal').hidden = true;
+      document.body.classList.remove('modal-open');
+      if(legalReturnFocus && legalReturnFocus.focus) legalReturnFocus.focus();
+    }
+    document.querySelectorAll('[data-legal]').forEach(function(el){
+      el.addEventListener('click', function(ev){
+        ev.preventDefault();
+        ev.stopPropagation();
+        openLegalModal(el.getAttribute('data-legal'));
+      });
+    });
+    document.querySelectorAll('.legal-tab').forEach(function(el){
+      el.addEventListener('click', function(){ renderLegalDoc(el.getAttribute('data-legal-tab')); });
+    });
+    $('legalClose').addEventListener('click', closeLegalModal);
+    $('legalModal').addEventListener('click', function(e){ if(e.target === $('legalModal')) closeLegalModal(); });
+    $('modalClose').addEventListener('click', closeModal);
+    $('leadModal').addEventListener('click', function(e){ if(e.target === $('leadModal')) closeModal(); });
+    $('copySummary').addEventListener('click', function(){
+      var btn = this;
+      if(!lastLeadSummary) return;
+      copyText(lastLeadSummary).then(function(ok){
+        var label = btn.querySelector('.copy-label');
+        if(ok){
+          label.textContent = 'Скопировано ✓';
+          showToast('Смета скопирована в буфер обмена');
+        }else{
+          showToast('Не удалось скопировать — выделите текст вручную');
+        }
+        setTimeout(function(){ label.textContent = 'Копировать смету'; }, 2200);
+      });
+    });
+    $('openSettings').addEventListener('click', openSettings);
+    $('openSettingsFooter').addEventListener('click', openSettings);
+    $('closeSettings').addEventListener('click', closeSettings);
+    $('settingsOverlay').addEventListener('click', closeSettings);
+    $('applySettings').addEventListener('click', applySettings);
+    $('resetSettings').addEventListener('click', function(){
+      settings = {
+        baseMult: DEFAULT_SETTINGS.baseMult, comfortPct: DEFAULT_SETTINGS.comfortPct, premiumPct: DEFAULT_SETTINGS.premiumPct,
+        mortgageRate: DEFAULT_SETTINGS.mortgageRate, kmPrice: DEFAULT_SETTINGS.kmPrice
+      };
+      saveSettings();
+      fillSettingsInputs();
+      renderAll();
+      showToast('Базовые тарифы восстановлены');
+    });
+    document.addEventListener('keydown', function(e){
+      if(e.key !== 'Escape') return;
+      if(!$('legalModal').hidden) closeLegalModal();
+      else if(!$('leadModal').hidden) closeModal();
+      else if($('settingsDrawer').classList.contains('open')) closeSettings();
+    });
+  }
+
+  /* ---------- init ---------- */
+  applyPersonalization();
+  updateModeUI();
+  renderAll();
+  updateBreakdownVisibility();
+  document.querySelectorAll('input[type="range"]').forEach(updateRangeFill);
+  bindEvents();
+})();
+</script>
+</body>
+</html>
